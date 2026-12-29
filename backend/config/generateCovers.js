@@ -21,6 +21,15 @@ const books = [
   { file: 'clean-code.svg', title: 'Clean Code', author: 'Robert C. Martin', bg1: '#14213D', bg2: '#24487D', accent: '#FCA311', tag: 'CODE' },
   { file: 'dune.svg', title: 'Dune', author: 'Frank Herbert', bg1: '#6B3E26', bg2: '#A46434', accent: '#EFE7D6', tag: 'CLASSIC' },
   { file: 'deep-work.svg', title: 'Deep Work', author: 'Cal Newport', bg1: '#0F2547', bg2: '#2B5B84', accent: '#C89B3C', tag: 'FOCUS' },
+  { file: 'clrs-algorithms.svg', title: 'Introduction to Algorithms', author: 'Cormen et al.', bg1: '#0F2547', bg2: '#2C3E50', accent: '#E09F3E', tag: 'ALGORITHMS' },
+  { file: 'operating-systems.svg', title: 'Operating System Concepts', author: 'Silberschatz et al.', bg1: '#1D3557', bg2: '#457B9D', accent: '#F1FAEE', tag: 'OS CORE' },
+  { file: 'dbms-concepts.svg', title: 'Database System Concepts', author: 'Silberschatz & Korth', bg1: '#264653', bg2: '#2A9D8F', accent: '#E9C46A', tag: 'DATABASE' },
+  { file: 'computer-networking.svg', title: 'Computer Networking', author: 'Kurose & Ross', bg1: '#1B263B', bg2: '#415A77', accent: '#E0E1DD', tag: 'NETWORKS' },
+  { file: 'cracking-coding-interview.svg', title: 'Cracking the Coding Interview', author: 'Gayle Laakmann McDowell', bg1: '#14213D', bg2: '#005F73', accent: '#EE9B00', tag: 'INTERVIEWS' },
+  { file: 'engineering-math.svg', title: 'Higher Engineering Mathematics', author: 'B.S. Grewal', bg1: '#3D2645', bg2: '#832161', accent: '#F7F3EB', tag: 'ENG MATH' },
+  { file: 'system-design-interview.svg', title: 'System Design Interview', author: 'Alex Xu', bg1: '#0B2545', bg2: '#134074', accent: '#EEF4ED', tag: 'SYSTEM DESIGN' },
+  { file: 'phoenix-project.svg', title: 'The Phoenix Project', author: 'Gene Kim & Team', bg1: '#6A040F', bg2: '#9D0208', accent: '#FAA307', tag: 'DEVOPS LIFE' },
+  { file: 'engineering-life.svg', title: 'The Engineering Life', author: 'BookBridge Campus Press', bg1: '#0F2547', bg2: '#1E3A6E', accent: '#C89B3C', tag: 'ENG LIFE' },
 ];
 
 function esc(s) {
