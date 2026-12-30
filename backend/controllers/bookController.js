@@ -191,7 +191,9 @@ exports.addReview = async (req, res, next) => {
       return res.status(404).json({ message: 'Book not found.' });
     }
 
-    const reviews = Array.isArray(book.reviews) ? [...book.reviews] : [];
+    const reviews = Array.isArray(book.reviews)
+      ? book.reviews.map((r) => (typeof r.toObject === 'function' ? r.toObject() : { ...r }))
+      : [];
     const existingIdx = reviews.findIndex((r) => String(r.user) === String(req.user._id));
     const reviewEntry = {
       user: req.user._id,
@@ -238,8 +240,17 @@ exports.getRecommendations = async (req, res, next) => {
 
     if (req.user) {
       const borrows = await BorrowRequest.find({ user: req.user._id }).populate('book', 'category');
-      borrowedIds = borrows.map((b) => String(b.book?._id || b.book));
-      preferredCategories = [...new Set(borrows.map((b) => String(b.book?.category || '')).filter(Boolean))];
+      borrowedIds = borrows
+        .map((b) => b.book?._id || b.book)
+        .filter(Boolean)
+        .map(String);
+      preferredCategories = [
+        ...new Set(
+          borrows
+            .map((b) => (b.book?.category ? String(b.book.category) : ''))
+            .filter(Boolean)
+        ),
+      ];
     }
 
     let recommendations = [];

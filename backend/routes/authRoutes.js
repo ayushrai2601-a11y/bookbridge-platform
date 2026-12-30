@@ -4,11 +4,14 @@ const authController = require('../controllers/authController');
 const { protect } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const validate = require('../middleware/validate');
+const { createRateLimiter } = require('../middleware/rateLimit');
 
 const router = express.Router();
+const authLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 35 });
 
 router.post(
   '/register',
+  authLimiter,
   [
     body('name').trim().notEmpty().withMessage('Full name is required.'),
     body('email').isEmail().withMessage('Please enter a valid email address.'),
@@ -20,6 +23,7 @@ router.post(
 
 router.post(
   '/login',
+  authLimiter,
   [
     body('email').isEmail().withMessage('Valid email is required.'),
     body('password').notEmpty().withMessage('Password is required.'),
@@ -51,12 +55,14 @@ router.put(
 
 router.post(
   '/forgot-password',
+  authLimiter,
   [body('email').isEmail().withMessage('Valid email is required.'), validate],
   authController.forgotPassword
 );
 
 router.post(
   '/reset-password',
+  authLimiter,
   [
     body('email').isEmail().withMessage('Valid email is required.'),
     body('token').notEmpty().withMessage('Reset code is required.'),

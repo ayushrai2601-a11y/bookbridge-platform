@@ -41,6 +41,9 @@ export default function Login() {
     performLogin(email, password);
   };
 
+  const showDemoLogins =
+    import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_LOGIN === 'true';
+
   const demoAccounts = [
     { label: 'Member', email: 'member@bookbridge.org', pass: 'Member@123', icon: User },
     { label: 'Librarian', email: 'librarian@bookbridge.org', pass: 'Librarian@123', icon: UserCheck },
@@ -66,32 +69,44 @@ export default function Login() {
             </p>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-brass-400">
-              Quick Demo Sign-In
-            </p>
-            <p className="mt-1 text-xs text-navy-200">
-              One-click login to explore any role:
-            </p>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {demoAccounts.map((acc) => (
-                <button
-                  key={acc.label}
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => {
-                    setEmail(acc.email);
-                    setPassword(acc.pass);
-                    performLogin(acc.email, acc.pass);
-                  }}
-                  className="flex flex-col items-center gap-1 rounded-xl border border-white/15 bg-white/10 px-2 py-2.5 text-xs font-semibold text-white transition hover:bg-brass-500 hover:border-brass-500"
-                >
-                  <acc.icon className="h-4 w-4" />
-                  <span>{acc.label}</span>
-                </button>
-              ))}
+          {showDemoLogins ? (
+            <div className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-brass-400">
+                Quick Demo Sign-In
+              </p>
+              <p className="mt-1 text-xs text-navy-200">
+                One-click login to explore any role:
+              </p>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {demoAccounts.map((acc) => (
+                  <button
+                    key={acc.label}
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => {
+                      setEmail(acc.email);
+                      setPassword(acc.pass);
+                      performLogin(acc.email, acc.pass);
+                    }}
+                    className="flex flex-col items-center gap-1 rounded-xl border border-white/15 bg-white/10 px-2 py-2.5 text-xs font-semibold text-white transition hover:bg-brass-500 hover:border-brass-500"
+                  >
+                    <acc.icon className="h-4 w-4" />
+                    <span>{acc.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-4 text-xs leading-relaxed text-navy-200">
+              <p className="font-bold uppercase tracking-wider text-brass-400">
+                Protected Member Access
+              </p>
+              <p className="mt-1.5">
+                Sign in with your registered email or verified Google account to borrow books,
+                submit donations, and trade with readers.
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="p-8 md:col-span-7 md:p-10">

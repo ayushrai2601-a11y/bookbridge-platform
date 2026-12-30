@@ -16,15 +16,18 @@ async function seedIfEmpty() {
 
   console.log('Seeding BookBridge database with realistic library data...');
 
+  const adminEmail = String(process.env.ADMIN_EMAIL || 'admin@bookbridge.org').trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@123';
+
   const [adminHash, librarianHash, memberHash] = await Promise.all([
-    bcrypt.hash('Admin@123', 10),
+    bcrypt.hash(adminPassword, 10),
     bcrypt.hash('Librarian@123', 10),
     bcrypt.hash('Member@123', 10),
   ]);
 
   const admin = await User.create({
     name: 'Dr. Elena Vance',
-    email: 'admin@bookbridge.org',
+    email: adminEmail,
     password: adminHash,
     role: 'admin',
     phone: '+1 (555) 210-4400',
