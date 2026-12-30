@@ -45,7 +45,6 @@ async function connectDB() {
   const options = {
     serverSelectionTimeoutMS: hasRemoteOrCustomUri ? 12000 : 2500,
     dbName,
-    family: 0,
     ...(needsAdminAuthSource ? { authSource: 'admin' } : {}),
   };
 
