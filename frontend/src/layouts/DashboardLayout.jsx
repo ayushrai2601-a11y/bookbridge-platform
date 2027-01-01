@@ -72,7 +72,7 @@ export default function DashboardLayout() {
     }`;
 
   const SidebarContent = () => (
-    <div className="flex h-full flex-col bg-navy-900 text-white">
+    <div className="bg-library-sidebar flex h-full flex-col text-white">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
         <Link to="/" className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
@@ -169,7 +169,7 @@ export default function DashboardLayout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-beige-50">
+    <div className="bg-library-parchment flex min-h-screen">
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">
         <div className="sticky top-0 h-screen">
@@ -192,7 +192,7 @@ export default function DashboardLayout() {
 
       {/* Main Content Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-beige-200 bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-beige-200 bg-beige-50/85 px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"

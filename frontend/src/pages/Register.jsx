@@ -56,7 +56,7 @@ export default function Register() {
         animate={{ opacity: 1, y: 0 }}
         className="grid w-full overflow-hidden rounded-3xl border border-beige-200 bg-white shadow-card-hover md:grid-cols-12"
       >
-        <div className="flex flex-col justify-between bg-navy-900 p-8 text-white md:col-span-5 md:p-10">
+        <div className="bg-library-hero flex flex-col justify-between p-8 text-white md:col-span-5 md:p-10">
           <div>
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
               <BookOpen className="h-6 w-6 text-brass-400" />

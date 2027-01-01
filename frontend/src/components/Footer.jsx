@@ -4,7 +4,7 @@ import { BookOpen, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-navy-800 bg-navy-900 text-beige-100">
+    <footer className="bg-library-hero border-t-4 border-brass-500/50 text-beige-100">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
         <div className="md:col-span-1">
           <Link to="/" className="flex items-center gap-2.5">

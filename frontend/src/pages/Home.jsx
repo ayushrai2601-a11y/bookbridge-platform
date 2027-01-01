@@ -115,8 +115,8 @@ export default function Home() {
   return (
     <div className="overflow-hidden">
       {/* Hero Section */}
-      <section className="relative bg-navy-900 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(200,155,60,0.18),_transparent_45%),radial-gradient(circle_at_bottom_left,_rgba(53,97,159,0.28),_transparent_50%)]" />
+      <section className="bg-library-hero relative border-b-4 border-brass-500/60 text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(217,174,82,0.12),_transparent_60%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -298,7 +298,7 @@ export default function Home() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="border-y border-beige-200 bg-beige-100/70 py-20">
+      <section id="how-it-works" className="bg-library-linen border-y border-beige-300/80 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-brass-600">
@@ -366,9 +366,9 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-beige-200 bg-navy-900 p-8 text-white shadow-card-hover sm:p-10">
+          <div className="bg-library-hero library-bookplate rounded-3xl p-8 text-white sm:p-10">
             <p className="text-xs font-bold uppercase tracking-widest text-brass-400">
-              Our Impact Vision
+              Ex Libris • Our Impact Vision
             </p>
             <blockquote className="mt-4 font-serif text-2xl italic leading-relaxed text-beige-100">
               “A shared book multiplies its wisdom with every reader who turns its pages.”
@@ -392,7 +392,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="border-t border-beige-200 bg-beige-100/70 py-20">
+      <section id="contact" className="bg-library-linen border-t border-beige-300/80 py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="card-surface p-8 sm:p-10">
             <div className="text-center">

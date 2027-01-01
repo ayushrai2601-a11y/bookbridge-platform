@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 
 export default function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-beige-50">
+    <div className="bg-library-parchment flex min-h-screen flex-col">
       <Navbar />
       <motion.main
         initial={{ opacity: 0 }}
