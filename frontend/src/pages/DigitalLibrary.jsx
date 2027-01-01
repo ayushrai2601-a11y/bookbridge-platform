@@ -90,7 +90,7 @@ export default function DigitalLibrary() {
       </div>
 
       {/* Filters Bar */}
-      <div className="mt-6 grid gap-3 rounded-2xl border border-beige-200/90 bg-white/92 p-4 shadow-card backdrop-blur-md md:grid-cols-12">
+      <div className="mt-6 grid gap-3 rounded-2xl border border-beige-200/90 bg-white/90 p-4 shadow-card backdrop-blur-md md:grid-cols-12">
         <div className="relative md:col-span-5">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy-400" />
           <input

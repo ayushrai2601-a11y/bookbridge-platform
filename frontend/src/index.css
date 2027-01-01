@@ -89,6 +89,6 @@
   }
 
   .card-surface {
-    @apply rounded-2xl border border-beige-200/90 bg-white/92 shadow-card backdrop-blur-md;
+    @apply rounded-2xl border border-beige-200/90 bg-white/90 shadow-card backdrop-blur-md;
   }
 }
