@@ -21,7 +21,8 @@ export default function BookCard({ book, index = 0 }) {
           src={book.coverImage}
           title={book.title}
           author={book.author}
-          className="h-60 w-full transition-transform duration-500 group-hover:scale-105"
+          fit="contain"
+          className="h-72 w-full transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <div className="absolute left-3 top-3">
           <StatusBadge status={isAvailable ? 'available' : 'borrowed'} />

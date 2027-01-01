@@ -124,6 +124,7 @@ export default function BookDetail() {
               src={book.coverImage}
               title={book.title}
               author={book.author}
+              fit="contain"
               className="h-96 w-full rounded-xl"
             />
             <div className="mt-4 flex items-center justify-between border-t border-beige-200 pt-4 text-sm">

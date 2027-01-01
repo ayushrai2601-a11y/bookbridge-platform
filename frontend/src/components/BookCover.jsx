@@ -22,7 +22,13 @@ function FallbackCover({ title, author, className }) {
   );
 }
 
-export default function BookCover({ src, title = 'Untitled', author = '', className = 'h-56 w-full' }) {
+export default function BookCover({
+  src,
+  title = 'Untitled',
+  author = '',
+  className = 'h-56 w-full',
+  fit = 'cover',
+}) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const resolved = resolveMediaUrl(src);
@@ -36,8 +42,14 @@ export default function BookCover({ src, title = 'Untitled', author = '', classN
     return <FallbackCover title={title} author={author} className={className} />;
   }
 
+  const isContain = fit === 'contain';
+
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div
+      className={`relative overflow-hidden ${
+        isContain ? 'bg-library-linen flex items-center justify-center p-3' : ''
+      } ${className}`}
+    >
       {!loaded && <FallbackCover title={title} author={author} className="h-full w-full" />}
       <img
         src={resolved}
@@ -50,9 +62,11 @@ export default function BookCover({ src, title = 'Untitled', author = '', classN
             setLoaded(true);
           }
         }}
-        className={`h-full w-full object-cover transition-opacity duration-300 ${
-          loaded ? 'opacity-100' : 'absolute inset-0 opacity-0'
-        }`}
+        className={`transition-opacity duration-300 ${
+          isContain
+            ? 'max-h-full max-w-full rounded-md object-contain shadow-md'
+            : 'h-full w-full object-cover'
+        } ${loaded ? 'opacity-100' : 'absolute inset-0 opacity-0'}`}
       />
     </div>
   );
