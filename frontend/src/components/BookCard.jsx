@@ -14,7 +14,7 @@ export default function BookCard({ book, index = 0 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.25) }}
       whileHover={{ y: -4 }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-beige-200 bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-beige-200/90 bg-white/95 shadow-card backdrop-blur-md transition-shadow duration-300 hover:shadow-card-hover"
     >
       <Link to={`/library/${book._id}`} className="relative block overflow-hidden bg-beige-100">
         <BookCover

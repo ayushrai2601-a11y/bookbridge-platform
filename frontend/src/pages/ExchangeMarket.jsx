@@ -171,15 +171,15 @@ export default function ExchangeMarket() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="bg-library-hero flex flex-col justify-between gap-4 rounded-3xl border border-brass-500/30 p-6 text-white shadow-card-hover sm:flex-row sm:items-center sm:p-8">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-brass-600">
+          <p className="text-xs font-bold uppercase tracking-widest text-brass-400">
             Peer-to-Peer Book Swapping
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-navy-900">
+          <h1 className="mt-1 font-serif text-3xl font-bold text-white">
             Community Book Exchange
           </h1>
-          <p className="mt-1 text-sm text-navy-500">
+          <p className="mt-1 text-sm text-beige-200">
             List books you have finished reading and trade directly with fellow members.
           </p>
         </div>
@@ -194,7 +194,7 @@ export default function ExchangeMarket() {
             }
             setShowListModal(true);
           }}
-          className="btn-primary"
+          className="btn-brass shrink-0"
         >
           <Plus className="h-4 w-4" />
           List Book for Exchange

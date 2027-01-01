@@ -81,12 +81,12 @@ export default function DonateBook() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-brass-600">
+      <div className="bg-library-hero rounded-3xl border border-brass-500/30 p-6 text-white shadow-card-hover sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-widest text-brass-400">
           Community Contribution
         </p>
-        <h1 className="mt-1 font-serif text-3xl font-bold text-navy-900">Donate a Book</h1>
-        <p className="mt-1 text-sm text-navy-500">
+        <h1 className="mt-1 font-serif text-3xl font-bold text-white">Donate a Book</h1>
+        <p className="mt-1 text-sm text-beige-200">
           Contribute books to our public catalog. Once approved by a librarian, your book becomes
           available for students and readers to borrow.
         </p>

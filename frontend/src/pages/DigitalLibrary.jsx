@@ -69,22 +69,28 @@ export default function DigitalLibrary() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-beige-200 pb-6 md:flex-row md:items-end">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-brass-600">
-            Searchable Collection
-          </p>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-navy-900 sm:text-4xl">
-            Digital Book Library
-          </h1>
-          <p className="mt-1.5 text-sm text-navy-500">
-            Showing {total} curated title{total === 1 ? '' : 's'} ready to discover and borrow.
-          </p>
+      <div className="bg-library-hero relative overflow-hidden rounded-3xl border border-brass-500/30 p-6 text-white shadow-card-hover sm:p-8">
+        <div className="relative z-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-brass-400">
+              Searchable Public Collection
+            </p>
+            <h1 className="mt-1 font-serif text-3xl font-bold text-white sm:text-4xl">
+              Digital Book Library
+            </h1>
+            <p className="mt-1.5 text-sm text-beige-200">
+              Showing {total} curated school, engineering, and literature title{total === 1 ? '' : 's'} ready to discover and borrow.
+            </p>
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-brass-400/40 bg-navy-950/60 px-4 py-2 text-xs font-semibold text-beige-100 backdrop-blur-sm">
+            <BookOpen className="h-4 w-4 text-brass-400" />
+            <span>{total} Titles Available</span>
+          </div>
         </div>
       </div>
 
       {/* Filters Bar */}
-      <div className="mt-6 grid gap-3 rounded-2xl border border-beige-200 bg-white p-4 shadow-card md:grid-cols-12">
+      <div className="mt-6 grid gap-3 rounded-2xl border border-beige-200/90 bg-white/92 p-4 shadow-card backdrop-blur-md md:grid-cols-12">
         <div className="relative md:col-span-5">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy-400" />
           <input
